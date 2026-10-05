@@ -1,0 +1,23 @@
+name: App support / 应用支持
+description: Ask for help or report a problem with MacPet.
+title: "[Support]: "
+body:
+  - type: input
+    id: app-version
+    attributes:
+      label: MacPet version / 应用版本
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version / 系统版本
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened? / 发生了什么？
+      description: Include what you expected and how to reproduce the problem.
+    validations:
+      required: true
