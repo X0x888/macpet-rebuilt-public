@@ -1,11 +1,11 @@
 name: App support / 应用支持
-description: Ask for help or report a problem with MacPet.
+description: Ask for help or report a problem with Wood Pigeon.
 title: "[Support]: "
 body:
   - type: input
     id: app-version
     attributes:
-      label: MacPet version / 应用版本
+      label: Wood Pigeon version / 应用版本
     validations:
       required: true
   - type: input
