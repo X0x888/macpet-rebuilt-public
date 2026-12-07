@@ -1,2 +1,834 @@
 @charset "UTF-8";
-:root{color-scheme:light;--paper:#faf9f6;--ink:#302d43;--muted:#6d687b;--green:#5b4d96;--line:#e4e1ea;--purple:#3f356f}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green);text-underline-offset:4px}a:hover{color:var(--purple)}a:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:5px;border-radius:3px}.skip{position:absolute;left:20px;top:-100px;background:white;padding:10px;z-index:3}.skip:focus{top:10px}.wrap{width:min(1060px,calc(100% - 48px));margin:auto}.site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:650;letter-spacing:-.5px;text-decoration:none;color:var(--ink)}nav{display:flex;flex-wrap:wrap;gap:22px;font-size:15px}nav a{text-decoration:none}nav a[aria-current=page]{text-decoration:underline}.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;padding:78px 0 70px}h1{font-size:clamp(36px,5vw,64px);font-weight:600;letter-spacing:-2px;line-height:1.12;margin:16px 0 22px}h2{font-size:26px;line-height:1.3;letter-spacing:-.5px;margin:36px 0 12px}p{margin:0 0 20px}.lead{font-size:20px;color:var(--muted);max-width:570px}.bird{background:radial-gradient(ellipse at center,#ebe7f3 0,#f3f1f7 48%,transparent 70%);border-radius:50%;aspect-ratio:1;display:grid;place-items:center}.bird img{width:85%;height:auto;filter:drop-shadow(0 18px 14px #302d4320)}.button{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border-radius:100px;padding:12px 24px;font-size:15px}.button:hover{background:var(--purple);color:white}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 48px;border-top:1px solid var(--line);padding:32px 0 60px}.feature-grid h2{font-size:20px;margin:8px 0}.feature-grid p{font-size:15px;color:var(--muted)}.document{max-width:760px;margin:60px auto 90px}.document h1{font-size:44px}.date{font-size:14px;color:var(--muted)}.note{background:#f1eff7;border-left:3px solid #8f82ba;padding:20px 24px;border-radius:0 12px 12px 0;margin:28px 0}.note p:last-child{margin-bottom:0}details{border-top:1px solid var(--line);padding:22px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding-right:12px}details p{margin:18px 0 0;color:var(--muted)}li{margin:8px 0}code{font-size:.9em;overflow-wrap:anywhere}.site-footer{border-top:1px solid var(--line);padding:26px 0 38px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:24px}.site-footer p{margin:0}.site-footer div{display:flex;gap:20px}@media(max-width:640px){.wrap{width:calc(100% - 36px)}.site-header{align-items:flex-start;gap:15px;flex-direction:column;padding:22px 0}nav{gap:22px;font-size:14px}.hero{grid-template-columns:1fr;gap:20px;padding:42px 0}.hero .bird{width:240px;margin:0 auto;grid-row:2}h1{letter-spacing:-1px}.lead{font-size:18px}.feature-grid{grid-template-columns:1fr;gap:14px;padding-bottom:38px}.feature-grid p{margin-bottom:12px}.document{margin:40px auto 60px}.document h1{font-size:34px;letter-spacing:-1px}.site-footer{flex-direction:column;gap:12px}h2{font-size:23px}}
+
+/* Wood Pigeon public site.
+   The colours come from the app and the bird: lavender paper like the app's
+   window, the app's ink, and the purple of a wood pigeon's neck sheen.
+   Headings are set like the plates of a field guide; everything the app
+   itself says is set in the system face, as on the Mac. */
+
+:root {
+  color-scheme: light dark;
+  --paper: #f7f6fa;
+  --panel: #eeedf4;
+  --raised: #ffffff;
+  --ink: #2f2c42;
+  --muted: #5f5a72;
+  --line: #dcd9e4;
+  --accent: #5b4d96;
+  --accent-deep: #45397a;
+  --accent-soft: #e8e4f4;
+  --on-accent: #ffffff;
+  --ground: rgb(47 44 66 / 0.24);
+  --shadow: 0 1px 2px rgb(47 44 66 / 0.08), 0 22px 48px -20px rgb(47 44 66 / 0.38);
+  --shadow-small: 0 1px 2px rgb(47 44 66 / 0.08), 0 10px 24px -14px rgb(47 44 66 / 0.34);
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+:root:lang(zh) {
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --serif: "Iowan Old Style", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
+
+/* Twilight: the app's dusk plaza rather than plain black. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1a24;
+    --panel: #24222e;
+    --raised: #2b2937;
+    --ink: #ecebf3;
+    --muted: #aba6bd;
+    --line: #3a3747;
+    --accent: #b8acf2;
+    --accent-deep: #d6ceff;
+    --accent-soft: #322d4b;
+    --on-accent: #1b1a24;
+    --ground: rgb(0 0 0 / 0.5);
+    --shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 56px -18px rgb(0 0 0 / 0.75);
+    --shadow-small: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 28px -14px rgb(0 0 0 / 0.7);
+  }
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 var(--sans);
+}
+
+:root:lang(zh) body {
+  line-height: 1.8;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent-deep);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 1.5rem + 3.6vw, 3.5rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem);
+  margin: 0 0 16px;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0 0 16px;
+  padding-left: 1.3em;
+}
+
+li {
+  margin: 6px 0;
+}
+
+/* Labels the app shows, so they can be matched on screen. */
+b {
+  font-weight: 600;
+}
+
+code {
+  font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.18em 0.42em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--ink);
+  font: 500 0.86em/1.2 var(--sans);
+  white-space: nowrap;
+}
+
+.lead {
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 34em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 3;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--raised);
+  box-shadow: var(--shadow-small);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.wrap {
+  width: min(1120px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--accent-deep);
+  color: var(--on-accent);
+}
+
+/* Header and footer */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font: 700 1.25rem/1 var(--serif);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+}
+
+.brand span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li {
+  margin: 0;
+}
+
+/* Like the app's sidebar: the current page sits in a lavender pill. */
+.site-nav a {
+  display: block;
+  padding: 6px 13px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 28px 0 44px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer li {
+  margin: 0;
+}
+
+/* Language suggestion, added by site.js for visitors who prefer Chinese. */
+.lang-hint {
+  background: var(--accent-soft);
+  font-size: 15px;
+}
+
+.lang-hint .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.lang-hint p {
+  margin: 0;
+}
+
+.lang-hint button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lang-hint button:hover {
+  background: var(--paper);
+}
+
+/* Home */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 40px 56px;
+  padding: 72px 0 64px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 1.2rem + 4.4vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin-bottom: 24px;
+}
+
+:root:lang(zh) .hero h1 {
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.hero .lead {
+  margin-bottom: 32px;
+}
+
+/* The bird is shown the way a field guide shows a species: alone, life-like,
+   standing on the page with its name beneath. */
+.specimen {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+
+.specimen picture {
+  position: relative;
+  display: block;
+  width: min(100%, 500px);
+}
+
+.specimen picture::after {
+  content: "";
+  position: absolute;
+  left: 26%;
+  right: 12%;
+  bottom: -3%;
+  height: 10%;
+  background: radial-gradient(closest-side, var(--ground), transparent);
+}
+
+.specimen img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+}
+
+.specimen figcaption {
+  margin-top: 26px;
+  color: var(--muted);
+  font: 1rem/1.4 var(--serif);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 64px;
+  padding: 56px 0 72px;
+  border-top: 1px solid var(--line);
+}
+
+.features p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tour {
+  padding: 64px 0 72px;
+  border-top: 1px solid var(--line);
+}
+
+.tour > p {
+  max-width: 36em;
+  color: var(--muted);
+}
+
+.window-shot {
+  margin: 36px 0 0;
+}
+
+.window-shot img,
+.shots img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shots li {
+  margin: 0;
+}
+
+.shots img {
+  border-radius: 8px;
+  box-shadow: var(--shadow-small);
+}
+
+.shots h3 {
+  margin-top: 20px;
+}
+
+.shots p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 24px 56px;
+  padding: 56px 0 80px;
+  border-top: 1px solid var(--line);
+}
+
+.facts dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+  margin: 0;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+/* Documents: support and privacy */
+
+.doc {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 43rem);
+  grid-template-areas:
+    ". head"
+    "toc body";
+  justify-content: center;
+  gap: 40px 64px;
+  padding: 56px 0 96px;
+}
+
+.doc-head {
+  grid-area: head;
+}
+
+.doc-head > :last-child {
+  margin-bottom: 0;
+}
+
+.doc-body {
+  grid-area: body;
+}
+
+.toc {
+  grid-area: toc;
+  align-self: start;
+  position: sticky;
+  top: 24px;
+  padding-top: 6px;
+  font-size: 15px;
+}
+
+.toc h2 {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font: 600 15px/1.4 var(--sans);
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+
+.toc li {
+  margin: 0;
+}
+
+.toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 5px 0 5px 15px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  border-left-color: var(--accent);
+  color: var(--ink);
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.doc-body section {
+  scroll-margin-top: 24px;
+}
+
+.doc-body h2 {
+  margin-top: 56px;
+  scroll-margin-top: 24px;
+}
+
+.doc-body > section:first-child > h2:first-child,
+.summary h2 {
+  margin-top: 0;
+}
+
+.summary {
+  margin: 0 0 8px;
+  padding: 24px 28px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.summary h2 {
+  font-size: 1.3rem;
+}
+
+.summary ul {
+  margin: 0;
+}
+
+.section-note {
+  color: var(--muted);
+}
+
+.faq details {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  position: relative;
+  padding: 15px 44px 15px 0;
+  font-weight: 600;
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.faq details[open] > summary::after {
+  transform: translateY(-25%) rotate(-135deg);
+}
+
+.faq summary:hover {
+  color: var(--accent-deep);
+}
+
+.faq details > p {
+  margin: 0 0 20px;
+}
+
+.faq details > p + p {
+  margin-top: -8px;
+}
+
+.shortcuts {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.shortcuts caption {
+  padding-bottom: 12px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.shortcuts th,
+.shortcuts td {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.shortcuts td {
+  padding-left: 16px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.shortcuts tr:last-child > * {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact {
+  margin-top: 56px;
+  padding: 28px 32px 30px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.contact h2 {
+  margin-top: 0;
+}
+
+.contact .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 24px 0 18px;
+}
+
+.contact .small {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Not found */
+
+.lost {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 64px;
+  max-width: 900px;
+  padding: 72px 0 96px;
+}
+
+.lost picture {
+  grid-column: 1 / -1;
+  display: block;
+  width: 180px;
+}
+
+.lost img {
+  display: block;
+}
+
+.lost h1,
+.lost h2 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.6rem);
+}
+
+.lost ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Narrow screens */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 48px 0 56px;
+  }
+
+  .specimen picture {
+    width: min(78%, 380px);
+  }
+
+  .features,
+  .facts,
+  .facts dl,
+  .lost {
+    grid-template-columns: 1fr;
+  }
+
+  .features {
+    gap: 28px;
+  }
+
+  .shots {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .doc {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "toc"
+      "body";
+    row-gap: 32px;
+    padding: 40px 0 72px;
+  }
+
+  .toc {
+    position: static;
+    padding-top: 0;
+  }
+
+  .toc ul {
+    columns: 2;
+    column-gap: 24px;
+  }
+
+  .toc li {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 16px;
+  }
+
+  .wrap {
+    width: calc(100% - 36px);
+  }
+
+  .site-header {
+    padding: 14px 0;
+  }
+
+  .site-nav a {
+    padding: 5px 10px;
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+  }
+
+  .toc ul {
+    columns: 1;
+  }
+
+  .summary,
+  .contact {
+    padding: 22px 20px;
+  }
+}
+
+@media print {
+  .site-nav,
+  .toc,
+  .lang-hint,
+  .skip,
+  .site-footer ul {
+    display: none;
+  }
+
+  .doc {
+    display: block;
+    padding: 0;
+  }
+
+  .faq summary::after {
+    display: none;
+  }
+}
