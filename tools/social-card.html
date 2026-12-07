@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- The link-preview image, assets/social.png. Capture this page at 1200 × 630,
+     for example with Chrome from the repository root:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1200,630 --screenshot="$PWD/assets/social.png" tools/social-card.html
+     The bird looks into the card at its name. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    display: grid; grid-template-columns: 610px 1fr; align-items: center;
+    background: #f7f6fa; color: #2f2c42;
+  }
+  figure { position: relative; margin: 40px 0 0 58px; width: 540px; }
+  figure img { position: relative; z-index: 1; display: block; width: 100%; }
+  figure::after {
+    content: ""; position: absolute; left: 26%; right: 12%; bottom: -3%; height: 10%;
+    background: radial-gradient(closest-side, rgb(47 44 66 / 0.24), transparent);
+  }
+  .name { padding-left: 40px; }
+  h1 { margin: 0; font: 700 76px/1 "Iowan Old Style", serif; letter-spacing: -0.012em; }
+  p { margin: 18px 0 0; font: 400 58px/1 "Songti SC", serif; color: #5f5a72; letter-spacing: 0.06em; }
+</style>
+<figure><img src="../assets/pigeon-1000.webp" alt=""></figure>
+<div class="name">
+  <h1>Wood Pigeon</h1>
+  <p lang="zh-Hans">林鸽</p>
+</div>
+</html>
