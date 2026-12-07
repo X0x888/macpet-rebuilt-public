@@ -1,23 +1,44 @@
-name: App support / 应用支持
-description: Ask for help or report a problem with Wood Pigeon.
+# The support pages link to this form by its file name: keep it bug_report.yml.
+name: Support request / 支持请求
+description: Ask a question or report a problem with Wood Pigeon. / 提问，或报告林鸽的问题。
 title: "[Support]: "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything you write here is public, so leave out your name, email address and other personal details. Many questions are already answered on the [Support page](https://x0x888.github.io/macpet-rebuilt-public/support/).
+
+        这里写下的内容会公开显示，请不要填写姓名、邮箱地址等个人信息。很多问题已在[帮助与支持](https://x0x888.github.io/macpet-rebuilt-public/zh/support/)页面中解答。
   - type: input
     id: app-version
     attributes:
-      label: Wood Pigeon version / 应用版本
+      label: Wood Pigeon version / 林鸽版本
+      description: In the Wood Pigeon menu, choose About Wood Pigeon. / 在“林鸽”菜单中选择“关于林鸽”。
     validations:
       required: true
   - type: input
     id: macos-version
     attributes:
-      label: macOS version / 系统版本
+      label: macOS version / macOS 版本
+      description: From Apple menu → About This Mac. / 选择苹果菜单 →“关于本机”。
+      placeholder: macOS 15.2
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Mac chip / Mac 芯片
+      description: Also shown in About This Mac. / 同样显示在“关于本机”中。
+      options:
+        - Apple silicon / Apple 芯片
+        - Intel / Intel 芯片
+        - Not sure / 不确定
     validations:
       required: true
   - type: textarea
     id: problem
     attributes:
       label: What happened? / 发生了什么？
-      description: Include what you expected and how to reproduce the problem.
+      description: What you expected to happen, and the steps that led to it. A screenshot helps. / 你期望的结果，以及重现问题的步骤。附上截图会更有帮助。
     validations:
       required: true
